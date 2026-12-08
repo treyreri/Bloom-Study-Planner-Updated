@@ -1,0 +1,28 @@
+# Локальная PostgreSQL 16 для разработки и тестов (ТЗ, раздел 7)
+# Local PostgreSQL 16 for development and tests (spec, section 7)
+services:
+  postgres:
+    image: postgres:16
+    container_name: bloom-postgres
+    restart: unless-stopped
+    environment:
+      # Логин и пароль только для локальной машины / Local-only credentials
+      POSTGRES_USER: bloom
+      POSTGRES_PASSWORD: bloom
+    ports:
+      # Снаружи 5433: порт 5432 занят локальной PostgreSQL для Windows
+      # Host port 5433: 5432 is taken by a local Windows PostgreSQL
+      - "5433:5432"
+    volumes:
+      # Данные базы переживают перезапуск контейнера / Data survives container restarts
+      - bloom_pgdata:/var/lib/postgresql/data
+      # Скрипты из этой папки выполняются при первом запуске / Run on first start only
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bloom -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  bloom_pgdata:
