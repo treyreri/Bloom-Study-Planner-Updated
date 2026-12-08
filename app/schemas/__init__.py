@@ -1,0 +1,1 @@
+# Pydantic-схемы по областям (ТЗ, раздел 4) / Pydantic schemas by domain

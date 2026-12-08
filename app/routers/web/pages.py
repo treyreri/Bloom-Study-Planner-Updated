@@ -22,3 +22,9 @@ router = APIRouter(include_in_schema=False)
 def landing(request: Request) -> HTMLResponse:
     """Лендинг (ТЗ 6.2.1) / Landing page (spec 6.2.1)."""
     return templates.TemplateResponse(request, "pages/landing.html")
+
+
+@router.get("/register/", response_class=HTMLResponse)
+def register_page(request: Request) -> HTMLResponse:
+    """Страница регистрации / Registration page."""
+    return templates.TemplateResponse(request, "pages/register.html")

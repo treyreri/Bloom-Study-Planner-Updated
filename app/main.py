@@ -11,6 +11,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from app.routers.api import api_router
 from app.routers.web import pages
 
 APP_DIR = Path(__file__).resolve().parent
@@ -23,6 +24,9 @@ app = FastAPI(
 
 # CSS, JS, шрифты, картинки / CSS, JS, fonts, images
 app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
+
+# REST API /api/v1/... / REST API
+app.include_router(api_router)
 
 # HTML-страницы / HTML pages
 app.include_router(pages.router)

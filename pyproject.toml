@@ -1,0 +1,9 @@
+# Настройки инструментов проекта / Project tool settings
+# Ruff will be configured here in step 1.13
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Корень проекта в sys.path, чтобы работал import app
+# Project root on sys.path so that "import app" works
+pythonpath = ["."]
+addopts = "-ra"

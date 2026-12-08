@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Bloom{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="logo logo--header" aria-label="Bloom — на главную">Bloom</a>
+  </div>
+</header>
+
+<main class="auth">
+  <div class="card auth-card">
+    <h1 class="auth-card__title">Регистрация</h1>
+
+    <form id="register-form" class="form" novalidate>
+      <div class="form__field">
+        <label for="email" class="form__label">Email</label>
+        <input id="email" name="email" type="email" class="form__input"
+               autocomplete="email" required>
+        <p class="form__error" id="error-email" role="alert"></p>
+      </div>
+
+      <div class="form__field">
+        <label for="username" class="form__label">Имя пользователя</label>
+        <input id="username" name="username" type="text" class="form__input"
+               autocomplete="username" required minlength="3" maxlength="50"
+               pattern="[A-Za-z0-9_.\-]+">
+        <p class="form__hint">3–50 символов: латинские буквы, цифры, точка, _ или -</p>
+        <p class="form__error" id="error-username" role="alert"></p>
+      </div>
+
+      <div class="form__field">
+        <label for="password" class="form__label">Пароль</label>
+        <input id="password" name="password" type="password" class="form__input"
+               autocomplete="new-password" required minlength="8" maxlength="72">
+        <p class="form__hint">Не меньше 8 символов</p>
+        <p class="form__error" id="error-password" role="alert"></p>
+      </div>
+
+      <div class="form__field">
+        <label for="password2" class="form__label">Повторите пароль</label>
+        <input id="password2" name="password2" type="password" class="form__input"
+               autocomplete="new-password" required>
+        <p class="form__error" id="error-password2" role="alert"></p>
+      </div>
+
+      <p class="form__error form__error--common" id="error-common" role="alert"></p>
+
+      <button type="submit" class="btn btn--primary btn--large form__submit">Создать аккаунт</button>
+    </form>
+
+    <div id="register-success" class="auth-card__success" hidden>
+      <p>Аккаунт создан. Теперь можно войти.</p>
+      <a href="/login/" class="btn btn--primary btn--large">Войти</a>
+    </div>
+
+    <p class="auth-card__switch">Уже есть аккаунт? <a href="/login/">Войти</a></p>
+  </div>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/auth.js') }}" defer></script>
+{% endblock %}
