@@ -1,0 +1,25 @@
+# Python — кэш и служебные файлы / Python cache and build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Виртуальное окружение / Virtual environment
+.venv/
+venv/
+
+# Секреты — только локально / Secrets stay local
+.env
+
+# Загруженные пользователями файлы / User uploads
+media/
+
+# IDE и ОС / IDE and OS files
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
