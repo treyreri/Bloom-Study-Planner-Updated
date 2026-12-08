@@ -57,4 +57,26 @@ class Profile(Base):
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), unique=True
     )
-    # Путь к файлу аватара
+    # Путь к файлу аватара в media/ / Avatar file path inside media/
+    avatar: Mapped[str | None] = mapped_column(String(255))
+    accent_color: Mapped[AccentColor] = mapped_column(
+        # native_enum=False → обычный VARCHAR: проще менять список в миграциях
+        # native_enum=False → plain VARCHAR: easier to change values later
+        Enum(
+            AccentColor,
+            native_enum=False,
+            length=16,
+            values_callable=lambda e: [m.value for m in e],
+        ),
+        default=AccentColor.PINK,
+        server_default=AccentColor.PINK.value,
+    )
+    semester_goal: Mapped[str | None] = mapped_column(String(255))
+    # Для Gentle Reset (3.22); на streak активности не влияет
+    # Used by Gentle Reset (3.22); does not affect the activity streak
+    last_active_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped["User"] = relationship(back_populates="profile")
+
+    def __repr__(self) -> str:
+        return f"<Profile user_id={self.user_id} accent={self.accent_color}>"
