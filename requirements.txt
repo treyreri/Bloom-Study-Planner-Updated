@@ -1,0 +1,27 @@
+# Веб-фреймворк и сервер / Web framework and server
+fastapi>=0.115
+uvicorn[standard]>=0.30
+
+# База данных и миграции / Database and migrations
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.2
+
+# Схемы и настройки / Schemas and settings
+pydantic>=2.7
+pydantic-settings>=2.3
+email-validator>=2.1
+
+# Авторизация / Authentication
+pyjwt>=2.8
+pwdlib[bcrypt]>=0.2
+
+# Шаблоны, загрузка файлов, админка / Templates, uploads, admin panel
+jinja2>=3.1
+python-multipart>=0.0.9
+sqladmin>=0.18
+
+# Тесты и качество кода / Tests and code quality
+pytest>=8.2
+httpx>=0.27
+ruff>=0.5
