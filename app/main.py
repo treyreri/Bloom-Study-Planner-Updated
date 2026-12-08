@@ -2,19 +2,30 @@
 Точка входа приложения Bloom.
 Bloom application entry point.
 
-Здесь создаётся объект FastAPI. Позже сюда подключатся роутеры API,
-HTML-страницы, статика, папка media и админка SQLAdmin (ТЗ, раздел 8).
-The FastAPI instance is created here. API routers, web pages, static files,
-media and SQLAdmin will be attached here later (spec, section 8).
+Здесь создаётся объект FastAPI и подключаются статика и роутеры (ТЗ, раздел 8).
+The FastAPI instance is created here; static files and routers are attached (spec, section 8).
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from app.routers.web import pages
+
+APP_DIR = Path(__file__).resolve().parent
 
 app = FastAPI(
     title="Bloom API",
     description="Планер для учёбы: план на месяц, задачи, привычки, сад и Starlight Valley.",
     version="0.1.0",
 )
+
+# CSS, JS, шрифты, картинки / CSS, JS, fonts, images
+app.mount("/static", StaticFiles(directory=APP_DIR / "static"), name="static")
+
+# HTML-страницы / HTML pages
+app.include_router(pages.router)
 
 
 @app.get(

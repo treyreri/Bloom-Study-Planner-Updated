@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Bloom — планер для учёбы{% endblock %}
+{% block body_class %}page-landing{% endblock %}
+
+{% block content %}
+{# 1. Шапка / Header #}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="logo logo--header" aria-label="Bloom — на главную">Bloom</a>
+    <nav class="site-nav" aria-label="Вход и регистрация">
+      <a href="/login/" class="site-nav__link">Войти</a>
+      <a href="/register/" class="btn btn--white">Регистрация</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  {# 2. Первый экран / Hero #}
+  <section class="hero">
+    <div class="container">
+      <span class="badge">планер для учёбы</span>
+      <h1 class="logo logo--hero">Bloom</h1>
+      <a href="/register/" class="btn btn--primary btn--large">Начать цвести</a>
+    </div>
+  </section>
+
+  {# 4. Модули / Modules #}
+  <section class="section" aria-labelledby="modules-title">
+    <div class="container">
+      <h2 id="modules-title" class="section__title">Всё для учёбы — в одном саду</h2>
+      <div class="cards">
+        <article class="card">
+          <h3 class="card__title">План и задачи</h3>
+          <p class="card__text">План на месяц, задачи на каждый день и перенос невыполненного на завтра.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Учёба</h3>
+          <p class="card__text">Предметы, расписание недели, дедлайны и обратный отсчёт до экзаменов.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Привычки и рутины</h3>
+          <p class="card__text">Отметки привычек по дням, утренние и вечерние рутины по шагам.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Фокус</h3>
+          <p class="card__text">Учебный таймер с перерывами и режим концентрации на одной задаче.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Дневник</h3>
+          <p class="card__text">Итоги недели, свободные записи с фото и раздел «В этот день».</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Цели и желания</h3>
+          <p class="card__text">Большие цели по этапам, быстрые заметки и список желаний.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {# 8. Без наказаний / No penalties #}
+  <section class="section" aria-labelledby="promise-title">
+    <div class="container">
+      <div class="card promise">
+        <h2 id="promise-title" class="promise__title">Без наказаний</h2>
+        <p class="promise__text">
+          Цветок не вянет. Букеты, декорации, достижения и открытые территории не сгорают.
+          После перерыва мастер Gentle Reset поможет спокойно вернуться к планам.
+        </p>
+        <a href="/register/" class="btn btn--primary btn--large">Начать цвести</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+{# 9. Подвал / Footer #}
+<footer class="site-footer">
+  <div class="container">
+    <a href="/" class="logo logo--footer">Bloom</a>
+    <p class="site-footer__text">Дипломный проект · FastAPI · 2026</p>
+  </div>
+</footer>
+{% endblock %}

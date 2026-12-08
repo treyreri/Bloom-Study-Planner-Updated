@@ -1,0 +1,284 @@
+/* =========================================================
+   Bloom — дизайн-система (ТЗ 6.3, 6.7, 6.8)
+   Bloom design system (spec 6.3, 6.7, 6.8)
+   ========================================================= */
+
+/* ---------- Шрифты / Fonts ---------- */
+@font-face { font-family: "Nexa"; src: url("../fonts/Nexa_Bold.otf") format("opentype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sibila"; src: url("../fonts/Sibila.otf") format("opentype"); font-display: swap; }
+@font-face { font-family: "HarmfulCreator"; src: url("../fonts/HarmfulCreator-Regular.ttf") format("truetype"); font-display: swap; }
+
+/* ---------- Цвета: основные / Core colors (6.3) ---------- */
+:root {
+  --bg:          #F8ECEA;  /* фон страницы / page background */
+  --card:        #FDD5CE;  /* карточка / card */
+  --input:       #FFB5A7;  /* поле ввода / input */
+  --accent:      #FF0080;  /* кнопки, активные элементы / buttons, active */
+  --accent-dark: #A8002E;  /* тёмное сердце, заголовки / dark heart, headings */
+  --soft-pink:   #F48FA0;  /* светлое сердце / light heart */
+  --text:        #1A1A1A;  /* только текст / text only */
+  --text-2:      #3A2830;  /* описания, абзацы / descriptions, paragraphs */
+  --text-3:      #4F3F43;  /* подписи / captions */
+  --muted:       #7A6A6A;  /* плейсхолдеры, ✕ / placeholders, ✕ */
+}
+
+/* ---------- Цвета пиксель-арта / Pixel-art colors (6.3) ---------- */
+:root {
+  --leaf:        #7DBA7F;
+  --leaf-dark:   #4E8A3E;
+  --pollen:      #F6C33B;
+  --outline:     #6B2D5C;
+  --outline-raspberry: #C2185B;
+  --sakura:       #FCD3DE;
+  --sakura-line:  #E68FAE;
+  --blossom:      #F9B8CC;
+  --blossom-line: #E07FA3;
+  --lily:         #FFE3EA;
+  --lily-line:    #EBA0B8;
+  --pollen-soft:  #F8D57E;
+  --lavender:    #C9B3F2;
+  --lilac-light: #EBDDFB;
+  --mint:        #9FE8D4;
+  --pearl:       #FBF4F8;
+  --star:        #FFC97A;
+}
+
+/* ---------- Цвета v4.2 / v4.2 colors (6.3) ---------- */
+:root {
+  --cosmos:       #C979E0;
+  --cosmos-dark:  #A24FC4;
+  --petal-shade:  #E9DDEE;
+  --mauve:        #B08AB0;
+  --stem:         #6F9E5A;
+  --bud-green:    #9CC46A;
+  --gerbera-core: #B7C76A;
+  --aqua:         #D4F4F6;
+  --aqua-shade:   #A8DDF0;
+  --periwinkle:   #8A7FD6;
+  --night:        #7B6BD9;
+  --sky-blue:     #9CCBF0;
+  --amethyst:     #8A4FD8;
+  --crystal-pink: #E9B8F5;
+  --ice:          #E6FAFB;
+  --pearl-pink:   #FF5FA8;
+}
+
+/* ---------- Starlight Valley (6.7) ---------- */
+:root {
+  --sky-deep:   #6E5878;
+  --sky-mid:    #846F95;
+  --sky:        #9D8AAE;
+  --sky-mist:   #B9A8C9;
+  --sky-glow:   #F4DCE8;
+  --haze:       #D2BFDC;
+  --glow:       #FFF1B8;
+  --waterfall:  #CDEFF5;
+}
+
+/* ---------- Шрифты и общие токены / Font stacks and shared tokens ---------- */
+:root {
+  --font-heading: "Nexa", "Comfortaa", sans-serif;
+  /* Логотип — Comfortaa Bold по макету 6.2.1 / Logo is Comfortaa Bold per mockup 6.2.1 */
+  --font-logo:    "Comfortaa", sans-serif;
+  --font-accent:  "HarmfulCreator", "Nunito", sans-serif;
+  --font-card:    "Sibila", Georgia, serif;
+  --font-body:    "Nunito", system-ui, sans-serif;
+
+  --radius:       16px;
+  --radius-pill:  999px;
+  --shadow:       0 6px 20px rgba(168, 0, 46, 0.10);
+}
+
+/* ---------- Сброс и база / Reset and base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+img,
+svg { display: block; max-width: 100%; }
+
+a { color: var(--accent-dark); }
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--accent-dark);
+}
+/* h1 48–60 px, h2 36–44 px, на телефоне от 28 px (6.3) */
+h1 { font-size: clamp(32px, 4vw + 1rem, 60px); }
+h2 { font-size: clamp(28px, 2.5vw + 1rem, 44px); }
+h3 { font-size: 24px; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ---------- Кнопки / Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font: 800 16px/1.2 var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:focus-visible { outline: 3px solid var(--accent-dark); outline-offset: 3px; }
+
+/* Белый текст на --accent: крупный жирный шрифт для контраста (6.8)
+   White on --accent: large bold text for contrast (6.8) */
+.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary:hover { background: var(--accent-dark); }
+
+.btn--white { background: #fff; color: var(--accent-dark); box-shadow: var(--shadow); }
+
+.btn--large { padding: 16px 34px; font-size: 19px; }
+
+/* ---------- Логотип / Logo ---------- */
+.logo {
+  font-family: var(--font-logo);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-decoration: none;
+}
+.logo--header,
+.logo--footer { font-size: 32px; color: var(--accent); }
+
+/* ---------- Шапка / Header ---------- */
+.site-header { padding: 20px 0; }
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-nav { display: flex; align-items: center; gap: 20px; }
+.site-nav__link {
+  font-weight: 700;
+  color: var(--text-2);
+  text-decoration: none;
+}
+.site-nav__link:hover { color: var(--accent); }
+
+/* ---------- Первый экран / Hero ---------- */
+.hero {
+  padding: 40px 0 64px;
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  color: var(--accent-dark);
+  font-family: var(--font-accent);
+  font-size: 20px;
+}
+/* Логотип 128 px, на телефоне 72 px (6.3) / 128 px, 72 px on phones */
+.logo--hero {
+  margin: 16px 0 32px;
+  font-size: 72px;
+  letter-spacing: -0.03em;
+  color: var(--accent-dark);
+}
+@media (min-width: 768px) {
+  .logo--hero { font-size: 128px; }
+}
+
+/* ---------- Секции / Sections ---------- */
+.section { padding: 48px 0; }
+.section__title { text-align: center; margin-bottom: 32px; }
+
+/* ---------- Карточки / Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+  position: relative;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+/* Название модуля — Sibila, только Regular (6.3) / Module title — Sibila Regular */
+.card__title {
+  margin: 0 0 8px;
+  font-family: var(--font-card);
+  font-weight: 400;
+  font-size: 25px;
+  letter-spacing: 0;
+  color: var(--accent-dark);
+}
+.card__text {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ---------- Карточка «Без наказаний» / "No penalties" card ---------- */
+.promise {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 28px;
+  background: #fff;
+  text-align: center;
+}
+.promise__text {
+  margin: 0 0 28px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ---------- Подвал / Footer ---------- */
+.site-footer {
+  padding: 40px 0;
+  border-top: 1px solid rgba(168, 0, 46, 0.12);
+  text-align: center;
+}
+.site-footer__text {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--text-3);
+}
+
+/* ---------- Меньше движения / Reduced motion (6.6) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
